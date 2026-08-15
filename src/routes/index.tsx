@@ -1,26 +1,46 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import {
+  Search,
+  Sparkles,
+  Menu,
+  X,
+  Cloud,
+  Code2,
+  Smartphone,
+  Network,
+  MapPin,
+  Phone,
+  Mail,
+  Clock,
+  Play,
+  CheckCircle2,
+  ChevronRight,
+} from "lucide-react";
 
-import heroImage from "@/assets/hero-modules.jpg";
-import cloudNodesImage from "@/assets/cloud-nodes.jpg";
-import woodenBlocksImage from "@/assets/wooden-blocks.jpg";
+import classroomVideo from "@/assets/classroom-bg.mp4.asset.json";
+import cloudImage from "@/assets/course-cloud.jpg";
+import programmingImage from "@/assets/course-programming.jpg";
+import appImage from "@/assets/course-app.jpg";
+import networkingImage from "@/assets/course-networking.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "CoreSkill Academy | Master Computer Core Skills" },
+      { title: "Global Tech Developers | Learn Cloud, Code & Networking" },
       {
         name: "description",
         content:
-          "Join CoreSkill Academy to master coding, computer science, and digital literacy through hands-on, modular learning designed for students and career builders.",
+          "Global Tech Developers in Mian Channu teaches Cloud Engineering, Programming (C, C#, Python, Visual Basic), App Development and Cisco Networking with hands-on labs.",
       },
       {
         property: "og:title",
-        content: "CoreSkill Academy | Master Computer Core Skills",
+        content: "Global Tech Developers | Master the tools that shape the digital world",
       },
       {
         property: "og:description",
         content:
-          "Join CoreSkill Academy to master coding, computer science, and digital literacy through hands-on, modular learning.",
+          "Hands-on training in Cloud Engineering, Programming Languages, App Development and Cisco Networking.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -29,358 +49,530 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-function Index() {
-  return (
-    <div className="min-h-screen bg-background font-sans text-foreground selection:bg-accent selection:text-accent-foreground">
-      <Navigation />
-      <HeroSection />
-      <TracksSection />
-      <PhilosophySection />
-      <CTASection />
-      <Footer />
-    </div>
-  );
-}
+const courses = [
+  {
+    id: "cloud",
+    title: "Cloud Engineering",
+    icon: Cloud,
+    image: cloudImage,
+    blurb:
+      "Deploy, scale and secure real infrastructure. Learn Linux, virtualization, containers, CI/CD pipelines and cloud cost control on AWS and Azure.",
+    tags: ["Linux", "Docker", "AWS", "CI/CD"],
+    duration: "4 months",
+  },
+  {
+    id: "programming",
+    title: "Programming Languages",
+    icon: Code2,
+    image: programmingImage,
+    blurb:
+      "Build a strong logic base with C, then move into C#, Python and Visual Basic. Data structures, OOP and project-driven problem solving.",
+    tags: ["C", "C#", "Python", "Visual Basic"],
+    duration: "6 months",
+  },
+  {
+    id: "app",
+    title: "App Development",
+    icon: Smartphone,
+    image: appImage,
+    blurb:
+      "Design and ship real mobile and desktop apps — UI/UX foundations, APIs, local databases, authentication and publishing to app stores.",
+    tags: ["UI/UX", "APIs", "Mobile", "Publishing"],
+    duration: "5 months",
+  },
+  {
+    id: "networking",
+    title: "Cisco Networking",
+    icon: Network,
+    image: networkingImage,
+    blurb:
+      "CCNA-aligned training on routing, switching, subnetting, VLANs and network security with hands-on rack and Packet Tracer labs.",
+    tags: ["CCNA", "Routing", "VLAN", "Security"],
+    duration: "4 months",
+  },
+];
 
-function Navigation() {
+const sidebarSections = [
+  {
+    label: "Get Started",
+    items: ["Why Global Tech Developers", "How classes run", "Admission process"],
+  },
+  {
+    label: "Courses",
+    items: ["Cloud Engineering", "Programming Languages", "App Development", "Cisco Networking"],
+  },
+  {
+    label: "Practice",
+    items: ["Try it Yourself", "Weekly Quiz", "Lab Projects"],
+  },
+];
+
+function Nav() {
+  const [open, setOpen] = useState(false);
+
   return (
-    <nav className="sticky top-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-8">
-        <Link to="/" className="flex items-center gap-2">
-          <div className="size-8 rounded-lg bg-primary grid place-items-center text-primary-foreground">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth={2.5}
-              stroke="currentColor"
-              className="size-4"
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M5.25 14.25h13.5m-13.5 0a3 3 0 0 1-3-3V7.5a3 3 0 0 1 3-3h13.5a3 3 0 0 1 3 3v3.75a3 3 0 0 1-3 3m-13.5 0h13.5m-13.5 0a3 3 0 0 0-3 3v.75c0 1.245 1.012 2.25 2.25 2.25h13.5c1.245 0 2.25-1.012 2.25-2.25v-.75a3 3 0 0 0-3-3m-13.5 0h13.5"
-              />
-            </svg>
-          </div>
-          <span className="font-serif text-lg font-medium tracking-tight">
-            CoreSkill
+    <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-xl">
+      <nav
+        aria-label="Main"
+        className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4 py-3 lg:flex lg:justify-between"
+      >
+        <a href="#top" className="flex min-w-0 items-center gap-2">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary font-display text-sm font-bold text-primary-foreground">
+            GT
           </span>
-        </Link>
-        <div className="hidden items-center gap-8 md:flex">
-          <a
-            href="#tracks"
-            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-          >
-            Curriculum
-          </a>
-          <a
-            href="#philosophy"
-            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-          >
-            Methodology
-          </a>
-          <a
-            href="#enroll"
-            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-          >
-            Outcome
-          </a>
-        </div>
-        <a
-          href="#enroll"
-          className="inline-flex items-center justify-center rounded-full bg-primary px-5 py-2 text-sm font-medium text-primary-foreground ring-1 ring-primary ring-offset-2 ring-offset-background transition-transform hover:scale-[1.02] focus:ring-2 active:scale-[0.98]"
-        >
-          Get Started
+          <span className="truncate font-display text-base font-bold sm:text-lg">
+            Global Tech <span className="text-primary">Developers</span>
+          </span>
         </a>
-      </div>
-    </nav>
-  );
-}
 
-function HeroSection() {
-  return (
-    <section className="relative overflow-hidden pt-20 pb-16 lg:pt-32 lg:pb-24">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="flex flex-col items-center text-center">
-          <span className="mb-6 inline-flex items-center rounded-full bg-accent px-3 py-1 text-xs font-medium tracking-wide text-primary uppercase ring-1 ring-primary/10">
-            New Semester Open
-          </span>
-          <h1 className="max-w-[20ch] font-serif text-5xl font-medium leading-none text-foreground lg:text-7xl text-balance">
-            Master the tools that shape the <em>digital world</em>.
-          </h1>
-          <p className="mt-8 max-w-[56ch] text-lg leading-normal text-muted-foreground lg:max-w-[48ch] text-pretty">
-            A modular approach to computer science. We break down complex systems
-            into satisfying, tactile lessons that click into place.
-          </p>
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <a
-              href="#tracks"
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-foreground pl-2 pr-3 py-2 text-sm font-medium text-background ring-1 ring-foreground transition-transform hover:scale-[1.02] active:scale-[0.98]"
-            >
-              <div className="grid size-7 place-items-center rounded-full bg-background/10">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 16 16"
-                  fill="currentColor"
-                  className="size-4 shrink-0"
-                  aria-hidden="true"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M2 8a.75.75 0 0 1 .75-.75h8.69L8.22 4.03a.75.75 0 0 1 1.06-1.06l4.5 4.5a.75.75 0 0 1 0 1.06l-4.5 4.5a.75.75 0 0 1-1.06-1.06l3.22-3.22H2.75A.75.75 0 0 1 2 8Z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-              </div>
-              Explore Modules
-            </a>
-            <a
-              href="#enroll"
-              className="inline-flex h-11 items-center justify-center rounded-full bg-secondary px-6 text-sm font-medium text-foreground ring-1 ring-foreground/5 hover:bg-muted transition-colors"
-            >
-              Book a Tour
-            </a>
-          </div>
-        </div>
-
-        <div className="mt-16 perspective-1000">
-          <div className="relative w-full aspect-[2/1] overflow-hidden rounded-[min(1vw,24px)] bg-muted outline-1 -outline-offset-1 outline-foreground/5 rotate-x-2 shadow-2xl">
-            <img
-              src={heroImage}
-              alt="3D floating modular cards representing coding and computer skills"
-              className="absolute inset-0 h-full w-full object-cover"
-              loading="eager"
+        <div className="hidden flex-1 items-center gap-3 px-6 lg:flex">
+          <label className="relative w-full max-w-sm">
+            <span className="sr-only">Search courses</span>
+            <Search
+              aria-hidden="true"
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
             />
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function TracksSection() {
-  return (
-    <section id="tracks" className="py-24 bg-secondary">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="mb-16">
-          <h2 className="font-serif text-3xl font-medium text-foreground lg:text-4xl text-balance">
-            Curated Learning Tracks
-          </h2>
+            <input
+              type="search"
+              placeholder="Search courses, labs, topics…"
+              className="w-full rounded-lg border border-border bg-surface py-2 pl-9 pr-3 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring"
+            />
+          </label>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-6 md:grid-rows-2 gap-6">
-          <div className="md:col-span-4 bg-background p-8 rounded-[min(1vw,16px)] ring-1 ring-foreground/5 flex flex-col justify-between hover:translate-y-[-2px] transition-transform">
-            <div>
-              <div className="size-10 rounded-lg bg-accent grid place-items-center text-primary mb-6">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  strokeWidth={2}
-                  stroke="currentColor"
-                  className="size-4 shrink-0"
-                  aria-hidden="true"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5"
-                  />
-                </svg>
-              </div>
-              <h3 className="font-serif text-xl font-medium mb-3">
-                Foundations of Logic
-              </h3>
-              <p className="text-muted-foreground max-w-[40ch] text-pretty">
-                The essential building blocks of software engineering, taught
-                through visual flow and snapping modules.
-              </p>
-            </div>
-            <div className="mt-8 flex gap-2">
-              <span className="px-2 py-1 bg-secondary rounded text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                12 Weeks
-              </span>
-              <span className="px-2 py-1 bg-secondary rounded text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                Beginner
-              </span>
-            </div>
-          </div>
+        <div className="hidden items-center gap-6 lg:flex">
+          <a href="#courses" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">
+            Courses
+          </a>
+          <a href="#practice" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">
+            Practice
+          </a>
+          <a href="#contact" className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">
+            Contact
+          </a>
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-ring"
+          >
+            <Sparkles aria-hidden="true" className="h-4 w-4" />
+            Upgrade to Premium
+          </a>
+        </div>
 
-          <div className="md:col-span-2 bg-foreground p-8 rounded-[min(1vw,16px)] text-background flex flex-col justify-between">
-            <h3 className="font-serif text-xl font-medium">Cloud Systems</h3>
-            <p className="text-muted-foreground/70 text-sm mt-4">
-              Master the invisible architecture that powers the modern web.
-            </p>
-            <div className="mt-6 w-full aspect-square rounded-lg overflow-hidden bg-muted">
-              <img
-                src={cloudNodesImage}
-                alt="Abstract 3D nodes connected by light rays representing cloud systems"
-                className="h-full w-full object-cover"
-                loading="lazy"
-              />
-            </div>
-          </div>
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-label={open ? "Close menu" : "Open menu"}
+          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border text-foreground lg:hidden"
+        >
+          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
+      </nav>
 
-          <div className="md:col-span-3 bg-accent/30 p-8 rounded-[min(1vw,16px)] ring-1 ring-primary/5">
-            <h3 className="font-serif text-xl font-medium text-accent-foreground">
-              Interface Design
-            </h3>
-            <p className="text-accent-foreground/70 text-sm mt-2">
-              Bridging the gap between human intuition and digital execution.
-            </p>
-          </div>
-
-          <div className="md:col-span-3 bg-background p-8 rounded-[min(1vw,16px)] ring-1 ring-foreground/5 flex items-center justify-between">
-            <div className="max-w-[20ch]">
-              <h3 className="font-serif text-xl font-medium">Data Science</h3>
-              <p className="text-muted-foreground text-sm mt-2">
-                Turning raw information into actionable narratives.
-              </p>
-            </div>
-            <div className="size-20 rounded-full bg-secondary grid place-items-center shrink-0">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth={1.5}
-                stroke="currentColor"
-                className="size-6 text-muted-foreground"
-                aria-hidden="true"
+      {open && (
+        <div className="border-t border-border bg-surface px-4 py-4 lg:hidden">
+          <label className="relative mb-3 block">
+            <span className="sr-only">Search courses</span>
+            <Search
+              aria-hidden="true"
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+            />
+            <input
+              type="search"
+              placeholder="Search courses…"
+              className="w-full rounded-lg border border-border bg-background py-2 pl-9 pr-3 text-sm placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring"
+            />
+          </label>
+          <div className="flex flex-col gap-1">
+            {["Courses", "Practice", "Contact"].map((item) => (
+              <a
+                key={item}
+                href={`#${item.toLowerCase()}`}
+                onClick={() => setOpen(false)}
+                className="rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-primary"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M10.5 6a7.5 7.5 0 1 0 7.5 7.5h-7.5V6Z"
-                />
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M13.5 10.5H21A7.5 7.5 0 0 0 13.5 3v7.5Z"
-                />
-              </svg>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function PhilosophySection() {
-  return (
-    <section id="philosophy" className="py-24">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <div className="relative">
-            <div className="relative w-full aspect-square overflow-hidden rounded-[min(1vw,32px)] bg-secondary outline-1 -outline-offset-1 outline-foreground/5">
-              <img
-                src={woodenBlocksImage}
-                alt="Wooden building blocks etched with code symbols, representing hands-on learning"
-                className="h-full w-full object-cover"
-                loading="lazy"
-              />
-            </div>
-            <div className="absolute -bottom-6 -right-6 p-6 bg-background rounded-xl ring-1 ring-foreground/5 shadow-xl hidden md:block">
-              <div className="flex items-center gap-4">
-                <div className="flex -space-x-2">
-                  <div className="size-8 rounded-full bg-secondary ring-2 ring-background"></div>
-                  <div className="size-8 rounded-full bg-muted ring-2 ring-background"></div>
-                  <div className="size-8 rounded-full bg-muted-foreground ring-2 ring-background"></div>
-                </div>
-                <div className="text-xs font-medium">+24 joining today</div>
-              </div>
-            </div>
-          </div>
-          <div>
-            <h2 className="font-serif text-4xl font-medium leading-tight text-foreground text-balance">
-              Learning that feels like <em>building</em>, not just studying.
-            </h2>
-            <div className="mt-8 space-y-8">
-              <div className="flex gap-4">
-                <div className="shrink-0 size-5 rounded-full bg-primary/10 text-primary grid place-items-center">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 16 16"
-                    fill="currentColor"
-                    className="size-3"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                </div>
-                <div>
-                  <h4 className="font-serif font-medium text-foreground">
-                    Satisfying Feedback Loops
-                  </h4>
-                  <p className="mt-1 text-sm text-muted-foreground text-pretty">
-                    Our workspace provides instant, tactile confirmation when
-                    your code logic snaps together correctly.
-                  </p>
-                </div>
-              </div>
-              <div className="flex gap-4">
-                <div className="shrink-0 size-5 rounded-full bg-primary/10 text-primary grid place-items-center">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 16 16"
-                    fill="currentColor"
-                    className="size-3"
-                    aria-hidden="true"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                </div>
-                <div>
-                  <h4 className="font-serif font-medium text-foreground">
-                    Non-Linear Progression
-                  </h4>
-                  <p className="mt-1 text-sm text-muted-foreground text-pretty">
-                    Pick the modules that matter to your career. Build your own
-                    custom skill-tree as you go.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function CTASection() {
-  return (
-    <section id="enroll" className="py-24">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="rounded-[min(2vw,32px)] bg-primary py-16 px-6 text-center text-primary-foreground ring-1 ring-primary">
-          <h2 className="font-serif text-4xl font-medium lg:text-5xl text-balance">
-            Ready to click into place?
-          </h2>
-          <p className="mt-6 mx-auto max-w-[48ch] text-lg text-primary-foreground/80 text-pretty">
-            Join our cohort of thinkers and makers. Start your first module today
-            and see why learning feels different here.
-          </p>
-          <div className="mt-10 flex flex-col items-center gap-4">
+                {item}
+              </a>
+            ))}
             <a
-              href="#enroll"
-              className="inline-flex items-center justify-center rounded-full bg-background px-8 py-3 text-sm font-medium text-primary ring-1 ring-background transition-transform hover:scale-[1.02] active:scale-[0.98]"
+              href="#contact"
+              onClick={() => setOpen(false)}
+              className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground"
             >
-              Enroll for Spring 2026
+              <Sparkles aria-hidden="true" className="h-4 w-4" />
+              Upgrade to Premium
             </a>
-            <span className="text-xs text-primary-foreground/60 font-medium uppercase tracking-widest">
-              No prior experience required
-            </span>
           </div>
+        </div>
+      )}
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section id="top" className="relative isolate overflow-hidden">
+      <video
+        className="absolute inset-0 -z-20 h-full w-full object-cover"
+        src={classroomVideo.url}
+        autoPlay
+        muted
+        loop
+        playsInline
+        aria-hidden="true"
+      />
+      {/* Light overlay so the foreground stays readable */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-background/80 [background-image:radial-gradient(60%_50%_at_50%_20%,color-mix(in_oklab,var(--color-primary)_22%,transparent),transparent_70%)]"
+      />
+
+      <div className="mx-auto max-w-5xl px-4 py-24 text-center sm:py-32">
+        <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 px-4 py-1.5 text-xs font-medium tracking-wide text-primary backdrop-blur">
+          <span className="h-1.5 w-1.5 rounded-full bg-success" />
+          Admissions open — Mian Channu Campus
+        </span>
+
+        <h1 className="perspective-1000 mt-6">
+          <span className="text-3d animate-float block font-display text-4xl font-bold uppercase leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
+            Global Tech
+          </span>
+          <span className="text-3d animate-float mt-1 block font-display text-4xl font-bold uppercase leading-[1.05] tracking-tight text-primary sm:text-6xl lg:text-7xl">
+            Developers
+          </span>
+        </h1>
+
+        <p className="mx-auto mt-6 max-w-2xl font-display text-lg font-medium text-foreground/90 sm:text-2xl">
+          Master the tools that shape the digital world
+        </p>
+        <p className="mx-auto mt-4 max-w-xl text-sm text-muted-foreground sm:text-base">
+          Practical, lab-driven training in cloud, code, apps and networks — taught by
+          engineers, built for real careers.
+        </p>
+
+        <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href="#courses"
+            className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-lg transition-transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-ring"
+          >
+            Explore Courses <ChevronRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+          <a
+            href="#practice"
+            className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface/70 px-6 py-3 text-sm font-semibold text-foreground backdrop-blur transition-colors hover:border-primary hover:text-primary"
+          >
+            <Play className="h-4 w-4" aria-hidden="true" /> Try it Yourself
+          </a>
+        </div>
+
+        <dl className="mx-auto mt-14 grid max-w-3xl grid-cols-2 gap-4 sm:grid-cols-4">
+          {[
+            ["1,200+", "Students trained"],
+            ["4", "Career tracks"],
+            ["94%", "Course completion"],
+            ["100%", "Hands-on labs"],
+          ].map(([value, label]) => (
+            <div
+              key={label}
+              className="rounded-xl border border-border bg-surface/70 p-4 backdrop-blur"
+            >
+              <dt className="sr-only">{label}</dt>
+              <dd className="font-display text-2xl font-bold text-primary">{value}</dd>
+              <dd className="mt-1 text-xs text-muted-foreground">{label}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
+function Courses() {
+  return (
+    <section id="courses" className="mx-auto max-w-7xl px-4 py-20">
+      <div className="max-w-2xl">
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">Our programs</p>
+        <h2 className="mt-3 text-3xl font-bold sm:text-4xl">Courses we provide</h2>
+        <p className="mt-3 text-sm text-muted-foreground sm:text-base">
+          Every track is structured module by module: theory, guided labs, a graded project
+          and interview preparation.
+        </p>
+      </div>
+
+      <div className="perspective-1000 mt-12 grid gap-6 sm:grid-cols-2">
+        {courses.map((course) => {
+          const Icon = course.icon;
+          return (
+            <article
+              key={course.id}
+              className="card-3d group overflow-hidden rounded-2xl border border-border bg-surface"
+            >
+              <div className="relative aspect-[16/9] overflow-hidden">
+                <img
+                  src={course.image}
+                  alt={`${course.title} course illustration`}
+                  loading="lazy"
+                  width={1024}
+                  height={768}
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-surface via-surface/40 to-transparent"
+                />
+                <span className="absolute right-3 top-3 rounded-full border border-border bg-background/80 px-3 py-1 font-mono text-[11px] text-primary backdrop-blur">
+                  {course.duration}
+                </span>
+              </div>
+              <div className="p-6">
+                <div className="flex min-w-0 items-center gap-3">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-accent text-accent-foreground">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <h3 className="truncate text-xl font-semibold">{course.title}</h3>
+                </div>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  {course.blurb}
+                </p>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {course.tags.map((tag) => (
+                    <li
+                      key={tag}
+                      className="rounded-md border border-border bg-background px-2.5 py-1 font-mono text-[11px] text-foreground/90"
+                    >
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href="#contact"
+                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+                >
+                  Enroll now <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+const quiz = {
+  question: "Which command lists all running Docker containers?",
+  options: ["docker ps", "docker run", "docker build", "docker pull"],
+  answer: "docker ps",
+};
+
+function Practice() {
+  const [code, setCode] = useState(
+    'name = "Global Tech Developers"\nfor i in range(3):\n    print(f"{i + 1}. Welcome to {name}")',
+  );
+  const [output, setOutput] = useState<string[]>([]);
+  const [picked, setPicked] = useState<string | null>(null);
+
+  const run = () => {
+    const lines: string[] = [];
+    const nameMatch = code.match(/name\s*=\s*["'](.+?)["']/);
+    const rangeMatch = code.match(/range\((\d+)\)/);
+    const name = nameMatch?.[1] ?? "Global Tech Developers";
+    const count = Math.min(Number(rangeMatch?.[1] ?? 3), 10);
+    for (let i = 0; i < count; i += 1) lines.push(`${i + 1}. Welcome to ${name}`);
+    setOutput(lines);
+  };
+
+  return (
+    <section id="practice" className="border-y border-border bg-surface/40">
+      <div className="mx-auto max-w-7xl px-4 py-20">
+        <div className="grid gap-8 lg:grid-cols-[260px_minmax(0,1fr)]">
+          {/* Sidebar */}
+          <aside className="rounded-2xl border border-border bg-sidebar p-4" aria-label="Course navigation">
+            {sidebarSections.map((section) => (
+              <div key={section.label} className="mb-5 last:mb-0">
+                <p className="px-2 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+                  {section.label}
+                </p>
+                <ul className="mt-2 space-y-1">
+                  {section.items.map((item) => (
+                    <li key={item}>
+                      <a
+                        href="#practice"
+                        className="block rounded-lg px-3 py-2 text-sm text-sidebar-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                      >
+                        {item}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </aside>
+
+          <div className="min-w-0 space-y-8">
+            <div>
+              <h2 className="text-3xl font-bold sm:text-4xl">Learn by doing</h2>
+              <p className="mt-3 max-w-2xl text-sm text-muted-foreground sm:text-base">
+                Write code, run it instantly, then test your understanding — the same loop
+                our students use in every class.
+              </p>
+            </div>
+
+            {/* Try it Yourself */}
+            <div className="overflow-hidden rounded-2xl border border-border bg-surface">
+              <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border px-4 py-3">
+                <h3 className="truncate text-sm font-semibold">Try it Yourself — Python</h3>
+                <button
+                  type="button"
+                  onClick={run}
+                  className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-success px-4 py-2 text-xs font-bold text-success-foreground transition-transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-ring"
+                >
+                  <Play className="h-3.5 w-3.5" aria-hidden="true" /> Run
+                </button>
+              </div>
+              <div className="grid lg:grid-cols-2">
+                <label className="block border-b border-border lg:border-b-0 lg:border-r">
+                  <span className="sr-only">Code editor</span>
+                  <textarea
+                    value={code}
+                    onChange={(e) => setCode(e.target.value)}
+                    spellCheck={false}
+                    rows={8}
+                    className="w-full resize-none bg-background p-4 font-mono text-[13px] leading-relaxed text-foreground focus:outline-none focus:ring-2 focus:ring-inset focus:ring-ring"
+                  />
+                </label>
+                <div className="bg-background/60 p-4">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+                    Output
+                  </p>
+                  <pre className="mt-3 whitespace-pre-wrap font-mono text-[13px] leading-relaxed text-success">
+                    {output.length ? output.join("\n") : "// Press Run to see the result"}
+                  </pre>
+                </div>
+              </div>
+            </div>
+
+            {/* Quiz */}
+            <div className="rounded-2xl border border-border bg-surface p-6">
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-primary">
+                Quick quiz
+              </p>
+              <h3 className="mt-2 text-lg font-semibold">{quiz.question}</h3>
+              <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                {quiz.options.map((option) => {
+                  const isPicked = picked === option;
+                  const isCorrect = option === quiz.answer;
+                  const state = !isPicked
+                    ? "border-border bg-background hover:border-primary"
+                    : isCorrect
+                      ? "border-success bg-success/15 text-success"
+                      : "border-destructive bg-destructive/15 text-destructive";
+                  return (
+                    <li key={option}>
+                      <button
+                        type="button"
+                        onClick={() => setPicked(option)}
+                        className={`flex w-full items-center justify-between gap-2 rounded-lg border px-4 py-3 text-left font-mono text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-ring ${state}`}
+                      >
+                        <span className="truncate">{option}</span>
+                        {isPicked && isCorrect && (
+                          <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        )}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+              <p aria-live="polite" className="mt-4 text-sm text-muted-foreground">
+                {picked
+                  ? picked === quiz.answer
+                    ? "Correct — `docker ps` lists running containers."
+                    : "Not quite. Try again — think about listing processes."
+                  : "Pick an answer to check yourself."}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Contact() {
+  return (
+    <section id="contact" className="mx-auto max-w-7xl px-4 py-20">
+      <div className="max-w-2xl">
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">Visit us</p>
+        <h2 className="mt-3 text-3xl font-bold sm:text-4xl">Get in touch</h2>
+        <p className="mt-3 text-sm text-muted-foreground sm:text-base">
+          Walk into the campus or message us — admissions team replies the same day.
+        </p>
+      </div>
+
+      <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+        <div className="space-y-4">
+          {[
+            {
+              icon: MapPin,
+              label: "Campus address",
+              value: "Mian Channu, 58000, District Khanewal, Punjab, Pakistan",
+              href: "https://www.google.com/maps/search/?api=1&query=Mian+Channu+58000+District+Khanewal",
+            },
+            {
+              icon: Phone,
+              label: "Phone / WhatsApp",
+              value: "+92 318 4759649",
+              href: "tel:+923184759649",
+            },
+            {
+              icon: Mail,
+              label: "Email",
+              value: "info@globaltechdevelopers.com",
+              href: "mailto:info@globaltechdevelopers.com",
+            },
+            {
+              icon: Clock,
+              label: "Class timings",
+              value: "Mon – Sat, 9:00 AM – 9:00 PM",
+            },
+          ].map(({ icon: Icon, label, value, href }) => (
+            <div
+              key={label}
+              className="flex items-start gap-4 rounded-2xl border border-border bg-surface p-5"
+            >
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-accent text-accent-foreground">
+                <Icon className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-xs uppercase tracking-wide text-muted-foreground">{label}</p>
+                {href ? (
+                  <a href={href} className="mt-1 block font-medium text-foreground hover:text-primary">
+                    {value}
+                  </a>
+                ) : (
+                  <p className="mt-1 font-medium text-foreground">{value}</p>
+                )}
+              </div>
+            </div>
+          ))}
+
+          <a
+            href="https://wa.me/923184759649"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5"
+          >
+            Message us on WhatsApp
+          </a>
+        </div>
+
+        <div className="overflow-hidden rounded-2xl border border-border bg-surface">
+          <iframe
+            title="Global Tech Developers location — Mian Channu, District Khanewal"
+            src="https://www.google.com/maps?q=Mian%20Channu%2C%2058000%2C%20District%20Khanewal&output=embed"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="h-[320px] w-full border-0 lg:h-full lg:min-h-[460px]"
+          />
         </div>
       </div>
     </section>
@@ -389,54 +581,58 @@ function CTASection() {
 
 function Footer() {
   return (
-    <footer className="py-12 border-t border-border/50 bg-secondary">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-8">
-        <div className="flex items-center gap-2">
-          <div className="size-6 rounded bg-foreground grid place-items-center text-background">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth={2.5}
-              stroke="currentColor"
-              className="size-3"
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M5.25 14.25h13.5m-13.5 0a3 3 0 0 1-3-3V7.5a3 3 0 0 1 3-3h13.5a3 3 0 0 1 3 3v3.75a3 3 0 0 1-3 3m-13.5 0h13.5m-13.5 0a3 3 0 0 0-3 3v.75c0 1.245 1.012 2.25 2.25 2.25h13.5c1.245 0 2.25-1.012 2.25-2.25v-.75a3 3 0 0 0-3-3m-13.5 0h13.5"
-              />
-            </svg>
-          </div>
-          <span className="font-serif text-sm font-semibold tracking-tight">
-            CoreSkill Academy
-          </span>
+    <footer className="border-t border-border bg-surface/50">
+      <div className="mx-auto grid max-w-7xl gap-6 px-4 py-10 sm:grid-cols-3">
+        <div>
+          <p className="font-display text-lg font-bold">
+            Global Tech <span className="text-primary">Developers</span>
+          </p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Master the tools that shape the digital world.
+          </p>
         </div>
-        <div className="flex gap-6">
-          <a
-            href="#"
-            className="text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
-          >
-            Terms
-          </a>
-          <a
-            href="#"
-            className="text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
-          >
-            Privacy
-          </a>
-          <a
-            href="#"
-            className="text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
-          >
-            Contact
-          </a>
+        <nav aria-label="Courses" className="text-sm">
+          <p className="font-semibold">Courses</p>
+          <ul className="mt-2 space-y-1 text-muted-foreground">
+            {courses.map((c) => (
+              <li key={c.id}>
+                <a href="#courses" className="hover:text-primary">
+                  {c.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="text-sm">
+          <p className="font-semibold">Contact</p>
+          <ul className="mt-2 space-y-1 text-muted-foreground">
+            <li>Mian Channu, 58000, District Khanewal</li>
+            <li>
+              <a href="tel:+923184759649" className="hover:text-primary">
+                +92 318 4759649
+              </a>
+            </li>
+          </ul>
         </div>
-        <p className="text-xs text-muted-foreground">
-          &copy; 2026 CoreSkill Institute. Built for makers.
-        </p>
+      </div>
+      <div className="border-t border-border py-4 text-center text-xs text-muted-foreground">
+        © {new Date().getFullYear()} Global Tech Developers. All rights reserved.
       </div>
     </footer>
+  );
+}
+
+function Index() {
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <Nav />
+      <main>
+        <Hero />
+        <Courses />
+        <Practice />
+        <Contact />
+      </main>
+      <Footer />
+    </div>
   );
 }
