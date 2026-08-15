@@ -225,7 +225,7 @@ function Hero() {
       {/* Light overlay so the foreground stays readable */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-background/80 [background-image:radial-gradient(60%_50%_at_50%_20%,color-mix(in_oklab,var(--color-primary)_22%,transparent),transparent_70%)]"
+        className="absolute inset-0 -z-10 bg-background/65 [background-image:radial-gradient(60%_50%_at_50%_20%,color-mix(in_oklab,var(--color-primary)_22%,transparent),transparent_70%)]"
       />
 
       <div className="mx-auto max-w-5xl px-4 py-24 text-center sm:py-32">
