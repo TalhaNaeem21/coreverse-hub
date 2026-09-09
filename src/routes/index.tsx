@@ -1,22 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
-import {
-  ArrowRight,
-  CheckCircle2,
-  Clock,
-  GraduationCap,
-  Mail,
-  MapPin,
-  Menu,
-  Phone,
-  Search,
-  Sparkles,
-  Users,
-  X,
-} from "lucide-react";
+import { ArrowRight, CheckCircle2, Clock, GraduationCap } from "lucide-react";
 
 import classroomVideo from "@/assets/classroom-bg.mp4.asset.json";
-import { CLASS_TIMINGS, CONTACT, courses } from "@/lib/courses";
+import { Contact, EnrollForm, Footer, Nav } from "@/components/site";
+import { CLASS_TIMINGS, courses } from "@/lib/courses";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -42,12 +29,6 @@ export const Route = createFileRoute("/")({
   }),
   component: Index,
 });
-
-const navLinks = [
-  { label: "Courses", href: "#courses" },
-  { label: "Timings", href: "#timings" },
-  { label: "Contact", href: "#contact" },
-];
 
 function Hero() {
   return (

@@ -4,6 +4,12 @@ import { Clock, Mail, MapPin, Menu, Phone, Search, Sparkles, Users, X } from "lu
 
 import { CONTACT, courses } from "@/lib/courses";
 
+const navLinks = [
+  { label: "Courses", href: "/#courses" },
+  { label: "Timings", href: "/#timings" },
+  { label: "Contact", href: "/#contact" },
+];
+
 export function Nav() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -71,7 +77,7 @@ export function Nav() {
             </a>
           ))}
           <a
-            href="#enroll"
+            href="/#enroll"
             className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-sm transition-transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-ring"
           >
             <Sparkles aria-hidden="true" className="h-4 w-4" />
@@ -104,7 +110,7 @@ export function Nav() {
               </a>
             ))}
             <a
-              href="#enroll"
+              href="/#enroll"
               onClick={() => setOpen(false)}
               className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground"
             >

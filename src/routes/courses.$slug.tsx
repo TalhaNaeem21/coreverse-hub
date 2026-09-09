@@ -2,7 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock, Sparkles, Target } from "lucide-react";
 
 import { CLASS_TIMINGS, CONTACT, courses, getCourse } from "@/lib/courses";
-import { Contact, EnrollForm, Footer, Nav } from "./index";
+import { Contact, EnrollForm, Footer, Nav } from "@/components/site";
 
 export const Route = createFileRoute("/courses/$slug")({
   loader: ({ params }) => {
