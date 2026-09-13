@@ -1,8 +1,17 @@
 import { Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
-import { Clock, Mail, MapPin, Menu, Phone, Search, Sparkles, Users, X } from "lucide-react";
+import { Clock, Loader2, Mail, MapPin, Menu, Phone, Search, Sparkles, Users, X } from "lucide-react";
+import { z } from "zod";
 
+import { supabase } from "@/integrations/supabase/client";
 import { CONTACT, courses } from "@/lib/courses";
+
+const enrollSchema = z.object({
+  full_name: z.string().trim().min(2, "Please enter your full name").max(100),
+  email: z.string().trim().email("Please enter a valid email address").max(255),
+  phone: z.string().trim().min(7, "Please enter a valid phone number").max(20),
+  course: z.string().trim().min(1, "Please select a course").max(100),
+});
 
 const navLinks = [
   { label: "Courses", href: "/#courses" },
@@ -126,10 +135,41 @@ export function Nav() {
 export function EnrollForm({ defaultCourse }: { defaultCourse?: string }) {
   const [sent, setSent] = useState(false);
   const [course, setCourse] = useState(defaultCourse ?? "");
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSent(true);
+    setError("");
+    const form = e.currentTarget;
+    const parsed = enrollSchema.safeParse({
+      full_name: (form.elements.namedItem("name") as HTMLInputElement).value,
+      email: (form.elements.namedItem("email") as HTMLInputElement).value,
+      phone: (form.elements.namedItem("phone") as HTMLInputElement).value,
+      course,
+    });
+    if (!parsed.success) {
+      setError(parsed.error.issues[0]?.message ?? "Please check the form and try again.");
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const { error: rpcError } = await supabase.rpc("submit_enrollment", {
+        _full_name: parsed.data.full_name,
+        _email: parsed.data.email,
+        _phone: parsed.data.phone,
+        _course: parsed.data.course,
+      });
+      if (rpcError) throw rpcError;
+
+      form.reset();
+      setSent(true);
+    } catch {
+      setError("Something went wrong while saving your application. Please try again or WhatsApp us.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -226,13 +266,22 @@ export function EnrollForm({ defaultCourse }: { defaultCourse?: string }) {
 
           <button
             type="submit"
-            className="mt-6 w-full rounded-xl bg-primary px-6 py-4 text-base font-semibold text-primary-foreground shadow-md transition-transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+            disabled={submitting}
+            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-4 text-base font-semibold text-primary-foreground shadow-md transition-transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            Submit Application
+            {submitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+            {submitting ? "Submitting…" : "Submit Application"}
           </button>
 
+          {error && (
+            <p role="alert" className="mt-4 text-center text-sm text-destructive">
+              {error}
+            </p>
+          )}
           <p aria-live="polite" className="mt-4 text-center text-sm text-success">
-            {sent ? "Application received — we'll call you shortly. You can also WhatsApp us now." : ""}
+            {sent && !error
+              ? "Application received — we'll call you shortly. You can also WhatsApp us now."
+              : ""}
           </p>
           <p className="mt-2 text-center text-xs text-muted-foreground">
             Prefer to talk first? Call {CONTACT.phone}
