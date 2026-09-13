@@ -155,24 +155,13 @@ export function EnrollForm({ defaultCourse }: { defaultCourse?: string }) {
 
     setSubmitting(true);
     try {
-      const { data: userRow, error: userError } = await supabase
-        .from("users")
-        .upsert(
-          {
-            full_name: parsed.data.full_name,
-            email: parsed.data.email,
-            phone: parsed.data.phone,
-          },
-          { onConflict: "email" }
-        )
-        .select("id")
-        .single();
-      if (userError || !userRow) throw userError ?? new Error("Could not save your details");
-
-      const { error: enrollError } = await supabase
-        .from("enrollments")
-        .insert({ user_id: userRow.id, course: parsed.data.course });
-      if (enrollError) throw enrollError;
+      const { error: rpcError } = await supabase.rpc("submit_enrollment", {
+        _full_name: parsed.data.full_name,
+        _email: parsed.data.email,
+        _phone: parsed.data.phone,
+        _course: parsed.data.course,
+      });
+      if (rpcError) throw rpcError;
 
       form.reset();
       setSent(true);
