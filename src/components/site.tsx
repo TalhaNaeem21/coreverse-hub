@@ -135,10 +135,52 @@ export function Nav() {
 export function EnrollForm({ defaultCourse }: { defaultCourse?: string }) {
   const [sent, setSent] = useState(false);
   const [course, setCourse] = useState(defaultCourse ?? "");
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSent(true);
+    setError("");
+    const form = e.currentTarget;
+    const parsed = enrollSchema.safeParse({
+      full_name: (form.elements.namedItem("name") as HTMLInputElement).value,
+      email: (form.elements.namedItem("email") as HTMLInputElement).value,
+      phone: (form.elements.namedItem("phone") as HTMLInputElement).value,
+      course,
+    });
+    if (!parsed.success) {
+      setError(parsed.error.issues[0]?.message ?? "Please check the form and try again.");
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const { data: userRow, error: userError } = await supabase
+        .from("users")
+        .upsert(
+          {
+            full_name: parsed.data.full_name,
+            email: parsed.data.email,
+            phone: parsed.data.phone,
+          },
+          { onConflict: "email" }
+        )
+        .select("id")
+        .single();
+      if (userError || !userRow) throw userError ?? new Error("Could not save your details");
+
+      const { error: enrollError } = await supabase
+        .from("enrollments")
+        .insert({ user_id: userRow.id, course: parsed.data.course });
+      if (enrollError) throw enrollError;
+
+      form.reset();
+      setSent(true);
+    } catch {
+      setError("Something went wrong while saving your application. Please try again or WhatsApp us.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
