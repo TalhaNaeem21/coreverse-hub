@@ -277,13 +277,22 @@ export function EnrollForm({ defaultCourse }: { defaultCourse?: string }) {
 
           <button
             type="submit"
-            className="mt-6 w-full rounded-xl bg-primary px-6 py-4 text-base font-semibold text-primary-foreground shadow-md transition-transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+            disabled={submitting}
+            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-4 text-base font-semibold text-primary-foreground shadow-md transition-transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            Submit Application
+            {submitting && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+            {submitting ? "Submitting…" : "Submit Application"}
           </button>
 
+          {error && (
+            <p role="alert" className="mt-4 text-center text-sm text-destructive">
+              {error}
+            </p>
+          )}
           <p aria-live="polite" className="mt-4 text-center text-sm text-success">
-            {sent ? "Application received — we'll call you shortly. You can also WhatsApp us now." : ""}
+            {sent && !error
+              ? "Application received — we'll call you shortly. You can also WhatsApp us now."
+              : ""}
           </p>
           <p className="mt-2 text-center text-xs text-muted-foreground">
             Prefer to talk first? Call {CONTACT.phone}
