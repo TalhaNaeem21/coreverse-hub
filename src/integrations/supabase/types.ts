@@ -75,7 +75,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      submit_enrollment: {
+        Args: {
+          _course: string
+          _email: string
+          _full_name: string
+          _phone: string
+        }
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never
