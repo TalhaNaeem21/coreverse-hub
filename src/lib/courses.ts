@@ -38,7 +38,7 @@ export const courses: Course[] = [
     emoji: "🤖",
     icon: Bot,
     image: aiImage,
-    duration: "2 months",
+    duration: "3 months",
     short:
       "Master communicating with models like ChatGPT, Claude and Midjourney to automate workflows and multiply productivity.",
     overview:
@@ -54,7 +54,7 @@ export const courses: Course[] = [
     emoji: "🌐",
     icon: Globe,
     image: webImage,
-    duration: "6 months",
+    duration: "3 months",
     short:
       "From absolute beginner to job-ready full-stack developer building stunning, responsive websites.",
     overview:
@@ -70,7 +70,7 @@ export const courses: Course[] = [
     emoji: "☁️",
     icon: Cloud,
     image: cloudImage,
-    duration: "4 months",
+    duration: "3 months",
     short:
       "Learn to design, secure and manage scalable cloud environments on the world's leading platforms.",
     overview:
@@ -90,7 +90,7 @@ export const courses: Course[] = [
     emoji: "💻",
     icon: Code2,
     image: programmingImage,
-    duration: "6 months",
+    duration: "3 months",
     short:
       "Build a rock-solid coding foundation for software engineering, data science and automation.",
     overview:
@@ -106,7 +106,7 @@ export const courses: Course[] = [
     emoji: "📱",
     icon: Smartphone,
     image: appImage,
-    duration: "5 months",
+    duration: "3 months",
     short:
       "Build and deploy high-performance cross-platform mobile applications for iOS and Android.",
     overview:
