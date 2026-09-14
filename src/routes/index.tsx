@@ -1,7 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2, Clock, GraduationCap } from "lucide-react";
 
-import classroomVideo from "@/assets/classroom-bg.mp4.asset.json";
+import campusClassroom from "@/assets/campus-classroom.jpg.asset.json";
+import campusCollaboration from "@/assets/campus-collaboration.jpg.asset.json";
+import campusWorkstations from "@/assets/campus-workstations.jpg.asset.json";
 import { Contact, EnrollForm, Footer, Nav } from "@/components/site";
 import { CLASS_TIMINGS, courses } from "@/lib/courses";
 
@@ -33,14 +35,18 @@ export const Route = createFileRoute("/")({
 function Hero() {
   return (
     <section id="top" className="relative isolate overflow-hidden bg-navy">
-      <video
+      <img
         className="absolute inset-0 h-full w-full object-cover"
-        src={classroomVideo.url}
-        autoPlay
-        muted
-        loop
-        playsInline
-        aria-hidden="true"
+        src={campusCollaboration.url}
+        alt="Students learning software development in a modern computer lab"
+        width={1376}
+        height={768}
+        fetchPriority="high"
+        onError={(event) => {
+          event.currentTarget.onerror = null;
+          event.currentTarget.src =
+            "https://source.unsplash.com/1600x900/?computer-lab,students";
+        }}
       />
       <div
         aria-hidden="true"
@@ -97,6 +103,76 @@ function Hero() {
             </div>
           ))}
         </dl>
+      </div>
+    </section>
+  );
+}
+
+const campusGallery = [
+  {
+    title: "Hands-on Lab Workstation Setup",
+    description: "Dedicated systems for guided practice, coding labs and individual assignments.",
+    image: campusWorkstations.url,
+    fallback: "https://source.unsplash.com/1200x900/?computer-lab,workstations",
+    alt: "Global Tech Developers computer lab with desktop workstations",
+  },
+  {
+    title: "Interactive Instructor-Led Classroom",
+    description: "Live explanations, software demonstrations and direct support from instructors.",
+    image: campusClassroom.url,
+    fallback: "https://source.unsplash.com/1200x900/?software-developer,teaching",
+    alt: "Instructor teaching software architecture in a computer classroom",
+  },
+  {
+    title: "Student Collaboration & Project Practice",
+    description: "A professional learning environment built for teamwork and real project experience.",
+    image: campusCollaboration.url,
+    fallback: "https://source.unsplash.com/1200x900/?office-workstations,teamwork",
+    alt: "Students collaborating during a practical computer lab session",
+  },
+];
+
+function CampusGallery() {
+  return (
+    <section id="campus" className="bg-background py-20">
+      <div className="mx-auto max-w-7xl px-4">
+        <div className="max-w-2xl">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
+            Learn by doing
+          </p>
+          <h2 className="mt-3 font-display text-3xl font-bold text-navy sm:text-4xl">
+            Our Campus &amp; Labs
+          </h2>
+          <p className="mt-3 text-sm text-muted-foreground sm:text-base">
+            Modern workstations, instructor-led classes and practical spaces designed for focused
+            technology training.
+          </p>
+        </div>
+
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {campusGallery.map((item) => (
+            <article key={item.title} className="group">
+              <div className="aspect-[4/3] overflow-hidden rounded-xl bg-surface">
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  loading="lazy"
+                  width={1200}
+                  height={900}
+                  onError={(event) => {
+                    event.currentTarget.onerror = null;
+                    event.currentTarget.src = item.fallback;
+                  }}
+                  className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                />
+              </div>
+              <h3 className="mt-4 font-display text-lg font-bold text-navy">{item.title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                {item.description}
+              </p>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -219,6 +295,7 @@ function Index() {
         <Courses />
         <Timings />
         <EnrollForm />
+        <CampusGallery />
         <Contact />
       </main>
       <Footer />
