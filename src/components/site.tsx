@@ -16,6 +16,7 @@ const enrollSchema = z.object({
 const navLinks = [
   { label: "Courses", href: "/#courses" },
   { label: "Timings", href: "/#timings" },
+  { label: "Campus", href: "/#campus" },
   { label: "Contact", href: "/#contact" },
 ];
 
